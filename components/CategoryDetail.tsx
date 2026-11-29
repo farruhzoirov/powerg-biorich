@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useLang } from "@/context/LangContext";
-import { categoryImages, content, productMeta, type CategoryKey } from "@/data/content";
+import { categoryImages, categoryProducts, content, productMeta, type CategoryKey } from "@/data/content";
 import { directions } from "@/data/directions";
 import { products } from "@/data/products";
 import Header from "@/components/Header";
@@ -19,7 +19,7 @@ export default function CategoryDetail({ categoryKey }: { categoryKey: CategoryK
   const c = content[locale];
   const d = directions[locale];
   const info = d.items[categoryKey];
-  const list = products.filter((p) => productMeta[p.id].category === categoryKey);
+  const list = categoryProducts[categoryKey].map((id) => products.find((p) => p.id === id)!).filter(Boolean);
   const accent = list[0] ? productMeta[list[0].id].accent : "var(--brand)";
   const others = KEYS.filter((k) => k !== categoryKey);
 
@@ -28,7 +28,7 @@ export default function CategoryDetail({ categoryKey }: { categoryKey: CategoryK
       <Header />
       <main className="bg-bg">
         {/* Banner */}
-        <section className="relative isolate overflow-hidden pt-[76px]">
+        <section className="relative isolate overflow-hidden pt-[88px]">
           <Image src={categoryImages[categoryKey]} alt="" fill priority sizes="100vw" className="-z-10 scale-110 object-cover" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-deep/95 via-navy-deep/75 to-navy-deep/30" />
           <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-24">
@@ -42,7 +42,7 @@ export default function CategoryDetail({ categoryKey }: { categoryKey: CategoryK
               </nav>
             </Reveal>
             <Reveal delay={80}>
-              <span className="inline-block rounded-full bg-brand px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#04210f]">
+              <span className="inline-block rounded-full bg-brand px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-white dark:text-[#04210f]">
                 {d.badge}
               </span>
             </Reveal>
@@ -90,7 +90,7 @@ export default function CategoryDetail({ categoryKey }: { categoryKey: CategoryK
           </Reveal>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
             {list.map((p, i) => (
-              <ProductCard key={p.id} product={p} index={i} />
+              <ProductCard key={p.id} product={p} index={i} category={categoryKey} />
             ))}
           </div>
         </section>

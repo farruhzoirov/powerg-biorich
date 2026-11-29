@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLang } from "@/context/LangContext";
-import { content, productMeta, type CategoryKey } from "@/data/content";
+import { categoryProducts, content, productMeta, type CategoryKey } from "@/data/content";
 import { products, type Product } from "@/data/products";
 import { useTilt } from "@/hooks/useTilt";
 import Reveal from "@/components/ui/Reveal";
@@ -13,7 +13,7 @@ import { IconArrow } from "@/components/ui/Icons";
 type Filter = "all" | CategoryKey;
 const FILTERS: Filter[] = ["all", "detox", "kids", "restore", "youth"];
 
-export function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
+export function ProductCard({ product, index = 0, category }: { product: Product; index?: number; category?: CategoryKey }) {
   const { locale, t } = useLang();
   const tilt = useTilt(6);
   const meta = productMeta[product.id];
@@ -50,7 +50,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
           className="absolute left-4 top-4 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm"
           style={{ background: meta.accent }}
         >
-          {names[meta.category]}
+          {names[category ?? meta.category]}
         </span>
       </div>
 
@@ -77,7 +77,8 @@ export default function ProductsSection() {
   const c = content[locale];
   const [filter, setFilter] = useState<Filter>("all");
 
-  const list = products.filter((p) => filter === "all" || productMeta[p.id]?.category === filter);
+  const list =
+    filter === "all" ? products : categoryProducts[filter].map((id) => products.find((p) => p.id === id)!).filter(Boolean);
 
   return (
     <section id="products" className="relative overflow-x-clip py-12 sm:py-20 lg:py-28">
@@ -97,7 +98,7 @@ export default function ProductsSection() {
         </div>
 
         {/* Filters */}
-        <Reveal delay={250} className="no-scrollbar -mx-4 mt-10 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0">
+        <Reveal delay={250} className="mt-8 flex flex-wrap justify-center gap-2 sm:mt-10">
           {FILTERS.map((f) => {
             const on = filter === f;
             return (
@@ -105,7 +106,7 @@ export default function ProductsSection() {
                 key={f}
                 type="button"
                 onClick={() => setFilter(f)}
-                className={`shrink-0 rounded-full border px-5 py-2.5 text-sm font-bold transition-all duration-300 ${
+                className={`rounded-full border px-4 py-2 text-[13px] font-bold sm:px-5 sm:py-2.5 sm:text-sm transition-all duration-300 ${
                   on
                     ? "border-transparent bg-navy text-white shadow-[0_10px_24px_-10px_var(--navy)] dark:bg-brand dark:text-[#04210f]"
                     : "border-line bg-surface text-muted hover:-translate-y-0.5 hover:border-brand/50 hover:text-heading"
@@ -123,7 +124,7 @@ export default function ProductsSection() {
         {/* Grid */}
         <div key={filter} className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
           {list.map((p, i) => (
-            <ProductCard key={p.id} product={p} index={i} />
+            <ProductCard key={p.id} product={p} index={i} category={filter === "all" ? undefined : filter} />
           ))}
         </div>
       </div>

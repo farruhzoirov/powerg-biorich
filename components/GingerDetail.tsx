@@ -21,7 +21,7 @@ export default function GingerDetail() {
       <Header />
       <main className="bg-bg">
         {/* Banner */}
-        <section className="relative isolate overflow-hidden bg-navy-deep pt-[76px] text-white">
+        <section className="relative isolate overflow-hidden bg-navy-deep pt-[88px] text-white">
           <Image src="/images/brand/plantation.jpg" alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-40" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-deep via-navy-deep/80 to-navy-deep/30" />
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 sm:py-20 lg:grid-cols-2">
@@ -32,7 +32,7 @@ export default function GingerDetail() {
                 </Link>
               </Reveal>
               <Reveal delay={80}>
-                <span className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#04210f]">
+                <span className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-white dark:text-[#04210f]">
                   <IconSpark className="h-4 w-4" />
                   {g.badge}
                 </span>

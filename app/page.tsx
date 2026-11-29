@@ -7,7 +7,6 @@ import ProductsSection from "@/components/ProductsSection";
 import GingerStory from "@/components/GingerStory";
 import AboutSection from "@/components/AboutSection";
 import CertificatesSection from "@/components/CertificatesSection";
-import CtaBand from "@/components/CtaBand";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
@@ -18,13 +17,12 @@ export default function Home() {
       <main>
         <Hero />
         <TrustMarquee />
+        <GingerStory />
         <WhySection />
         <CategoriesSection />
         <ProductsSection />
-        <GingerStory />
         <AboutSection />
         <CertificatesSection />
-        <CtaBand />
         <ContactSection />
       </main>
       <Footer />

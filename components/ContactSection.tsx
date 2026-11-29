@@ -3,29 +3,53 @@
 import { useState } from "react";
 import { useLang } from "@/context/LangContext";
 import Reveal from "@/components/ui/Reveal";
-import { IconCheck, IconClock, IconMail, IconPhone, IconPin } from "@/components/ui/Icons";
+import { IconCheck, IconClock, IconPhone, IconPin, IconTelegram } from "@/components/ui/Icons";
+
+const PHONE = "+998909446912";
+const TELEGRAM = "aybekbekjanov";
+
+/** Info card: a link when it has an href (phone, Telegram), a plain box otherwise. */
+function Card({ href, className, children }: { href?: string; className: string; children: React.ReactNode }) {
+  if (!href) return <div className={className}>{children}</div>;
+  const external = href.startsWith("http");
+  return (
+    <a href={href} className={className} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+      {children}
+    </a>
+  );
+}
 
 export default function ContactSection() {
   const { t } = useLang();
-  const [form, setForm] = useState({ name: "", phone: "", message: "" });
+  const [form, setForm] = useState({ name: "", phone: "", message: "", website: "" });
   const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
 
-  // NOTE: demo submit — no backend yet.
-  function handleSubmit(e: React.FormEvent) {
+  // Sends the request to /api/contact, which forwards it to the Telegram bot.
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => {
+    setStatus("idle");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      setStatus("success");
+      setForm({ name: "", phone: "", message: "", website: "" });
+      setTimeout(() => setStatus("idle"), 6000);
+    } catch {
+      setStatus("error");
+    } finally {
       setLoading(false);
-      setSuccess(true);
-      setForm({ name: "", phone: "", message: "" });
-      setTimeout(() => setSuccess(false), 5000);
-    }, 800);
+    }
   }
 
   const info = [
-    { Icon: IconPhone, label: t.contact.infoPhone, value: "+998 XX XXX XX XX" }, // TODO real phone
-    { Icon: IconMail, label: t.contact.infoEmail, value: "info@powerg-biorich.uz" }, // TODO real email
+    { Icon: IconPhone, label: t.contact.infoPhone, value: "+998 90 944 69 12", href: `tel:${PHONE}` },
+    { Icon: IconTelegram, label: t.contact.infoTelegram, value: `@${TELEGRAM}`, href: `https://t.me/${TELEGRAM}` },
     { Icon: IconPin, label: t.contact.infoLocation, value: t.contact.locationValue },
     { Icon: IconClock, label: t.contact.infoHours, value: t.contact.hoursValue },
   ];
@@ -38,8 +62,8 @@ export default function ContactSection() {
   return (
     <section id="contact" className="relative overflow-hidden bg-bg-alt py-12 sm:py-20 lg:py-28">
       <div className="animate-blob absolute -left-24 bottom-0 h-80 w-80 bg-brand/15 blur-3xl" />
-      <div className="relative mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-        <div>
+      <div className="relative mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-stretch lg:gap-16">
+        <div className="flex flex-col">
           <Reveal>
             <span className="inline-block rounded-full bg-brand/15 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand">
               {t.contact.badge}
@@ -52,26 +76,26 @@ export default function ContactSection() {
             <p className="mt-4 text-lg text-muted">{t.contact.subtitle}</p>
           </Reveal>
 
-          <ul className="mt-8 grid gap-3">
-            {info.map(({ Icon, label, value }, i) => (
+          <ul className="mt-8 grid flex-1 content-end gap-3">
+            {info.map(({ Icon, label, value, href }, i) => (
               <Reveal as="li" key={label} delay={250 + i * 80} variant="left">
-                <div className="group flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand/50">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand/15 text-brand-600 transition-all duration-300 group-hover:bg-brand group-hover:text-[#04210f] dark:text-brand">
+                <Card href={href} className="group flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand/50">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand/15 text-brand-600 transition-all duration-300 group-hover:bg-brand group-hover:text-white dark:text-brand dark:group-hover:text-[#04210f]">
                     <Icon className="h-6 w-6" />
                   </span>
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-muted">{label}</p>
                     <p className="font-semibold text-heading">{value}</p>
                   </div>
-                </div>
+                </Card>
               </Reveal>
             ))}
           </ul>
         </div>
 
-        <Reveal variant="right" delay={150}>
-          <form onSubmit={handleSubmit} className="rounded-[2rem] border border-line bg-surface p-6 shadow-pop sm:p-9">
-            <div className="grid gap-4">
+        <Reveal variant="right" delay={150} className="h-full">
+          <form onSubmit={handleSubmit} className="relative flex h-full flex-col rounded-[2rem] border border-line bg-surface p-6 shadow-pop sm:p-9">
+            <div className="flex flex-1 flex-col gap-4">
               <div className="relative">
                 <input id="c-name" required placeholder=" " value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={field} />
                 <label htmlFor="c-name" className={lbl}>{t.contact.labelName}</label>
@@ -80,32 +104,55 @@ export default function ContactSection() {
                 <input id="c-phone" required type="tel" placeholder=" " value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className={field} />
                 <label htmlFor="c-phone" className={lbl}>{t.contact.labelPhone}</label>
               </div>
-              <div className="relative">
-                <textarea id="c-msg" rows={4} placeholder=" " value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className={`${field} resize-none`} />
+              <div className="relative flex flex-1 flex-col">
+                <textarea id="c-msg" rows={4} placeholder=" " value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className={`${field} min-h-[8rem] flex-1 resize-none`} />
                 <label htmlFor="c-msg" className={lbl}>{t.contact.labelMessage}</label>
               </div>
+              {/* honeypot — hidden from people, bots fill it */}
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={form.website}
+                onChange={(e) => setForm({ ...form, website: e.target.value })}
+                className="absolute -left-[9999px] h-0 w-0 opacity-0"
+              />
               <button
                 type="submit"
                 disabled={loading}
-                className="btn-shine mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-brand px-8 py-4 text-base font-bold text-[#04210f] shadow-[0_14px_34px_-10px_var(--brand)] transition-all hover:-translate-y-1 hover:bg-brand-600 disabled:opacity-70"
+                className="btn-shine mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-brand px-8 py-4 text-base font-bold text-white dark:text-[#04210f] shadow-[0_14px_34px_-10px_var(--brand)] transition-all hover:-translate-y-1 hover:bg-brand-600 disabled:opacity-70"
               >
                 {loading ? (
-                  <span className="h-5 w-5 animate-spin rounded-full border-2 border-[#04210f]/30 border-t-[#04210f]" />
+                  <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white dark:border-[#04210f]/30 dark:border-t-[#04210f]" />
                 ) : (
                   t.contact.submit
                 )}
               </button>
               <div
-                className={`grid transition-all duration-500 ${success ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+                className={`grid transition-all duration-500 ${status !== "idle" ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
                 aria-live="polite"
               >
                 <div className="overflow-hidden">
-                  <p className="flex items-center gap-3 rounded-2xl bg-brand/15 p-4 text-sm font-semibold text-heading">
-                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand text-[#04210f]">
-                      <IconCheck className="h-4 w-4" />
-                    </span>
-                    {t.contact.successMsg}
-                  </p>
+                  {status === "error" ? (
+                    <p className="flex items-center gap-3 rounded-2xl bg-red-500/10 p-4 text-sm font-semibold text-heading">
+                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-red-500 font-bold text-white">!</span>
+                      <span>
+                        {t.contact.errorMsg}{" "}
+                        <a href={`https://t.me/${TELEGRAM}`} target="_blank" rel="noopener noreferrer" className="text-brand-600 underline dark:text-brand">
+                          @{TELEGRAM}
+                        </a>
+                      </span>
+                    </p>
+                  ) : (
+                    <p className="flex items-center gap-3 rounded-2xl bg-brand/15 p-4 text-sm font-semibold text-heading">
+                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand text-white dark:text-[#04210f]">
+                        <IconCheck className="h-4 w-4" />
+                      </span>
+                      {t.contact.successMsg}
+                    </p>
+                  )}
                 </div>
               </div>
             </div>

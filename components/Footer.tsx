@@ -25,7 +25,7 @@ export default function Footer() {
       <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6">
         <div className="grid gap-10 md:grid-cols-[1.3fr_1fr_1.2fr]">
           <div>
-            <Image src="/images/logo-tight.png" alt="Power-G Bio Rich" width={272} height={230} className="mb-4 h-20 w-auto" />
+            <Image src="/images/logo-tight.png" alt="Power-G Bio Rich" width={272} height={230} className="mb-4 h-24 w-auto" />
             <p className="max-w-xs text-sm leading-relaxed">{t.footer.tagline}</p>
             <div className="mt-5 flex flex-wrap gap-2">
               {content[locale].hero.chips.map((c, i) => (

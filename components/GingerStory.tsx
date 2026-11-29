@@ -13,6 +13,12 @@ import { IconSpark } from "@/components/ui/Icons";
 export default function GingerStory() {
   const { locale } = useLang();
   const c = content[locale].ginger;
+  const g = gingerPage[locale];
+  const story = [
+    { title: g.historyTitle, text: g.historyText, img: "/images/brand/ginger-2.jpg" },
+    { title: g.habitatTitle, text: g.habitatText, img: "/images/brand/plantation.jpg" },
+    { title: g.qualityTitle, text: g.qualityText, img: "/images/brand/ginger-powder.jpg" },
+  ];
   const bg = useParallax<HTMLDivElement>(0.18);
   const fg = useParallax<HTMLDivElement>(-0.06);
 
@@ -49,7 +55,7 @@ export default function GingerStory() {
             <h2 className="mt-5 font-display text-3xl font-bold leading-tight sm:text-4xl">{c.title}</h2>
           </Reveal>
           <Reveal delay={200}>
-            <p className="mt-5 text-lg leading-relaxed text-white/75">{c.text}</p>
+            <p className="mt-5 text-lg leading-relaxed text-white/75">{g.lead}</p>
           </Reveal>
 
           <div className="mt-8 grid gap-3 sm:grid-cols-3">
@@ -66,13 +72,34 @@ export default function GingerStory() {
           <Reveal delay={700} className="mt-8 flex flex-wrap items-center gap-4">
             <Link
               href="/ginger"
-              className="btn-shine group inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-7 py-4 text-base font-bold text-[#04210f] shadow-[0_14px_34px_-10px_var(--brand)] transition-all hover:-translate-y-1 hover:bg-brand-600 sm:w-auto"
+              className="btn-shine group inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-7 py-4 text-base font-bold text-white dark:text-[#04210f] shadow-[0_14px_34px_-10px_var(--brand)] transition-all hover:-translate-y-1 hover:bg-brand-600 sm:w-auto"
             >
-              {gingerPage[locale].learnMore}
+              {g.learnMore}
               <IconArrow className="h-5 w-5 transition-transform group-hover:translate-x-1" />
             </Link>
           </Reveal>
         </div>
+      </div>
+
+      {/* Full story: origin, habitat, quality */}
+      <div className="mx-auto mt-16 grid max-w-7xl gap-5 px-4 sm:mt-20 sm:px-6 md:grid-cols-3">
+        {story.map((b, i) => (
+          <Reveal key={b.title} delay={i * 120} variant="up">
+            <article className="group h-full overflow-hidden rounded-[1.8rem] border border-white/15 bg-white/[0.06] backdrop-blur transition-colors hover:border-brand/50">
+              <div className="relative aspect-[16/8] overflow-hidden md:aspect-[16/10]">
+                <Image src={b.img} alt="" fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/70 to-transparent" />
+                <span className="absolute left-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-brand font-display text-sm font-bold text-white dark:text-[#04210f]">
+                  {i + 1}
+                </span>
+              </div>
+              <div className="p-5 sm:p-6">
+                <h3 className="font-display text-xl font-bold">{b.title}</h3>
+                <p className="mt-3 text-[0.95rem] leading-relaxed text-white/75">{b.text}</p>
+              </div>
+            </article>
+          </Reveal>
+        ))}
       </div>
     </section>
   );

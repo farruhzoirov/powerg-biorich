@@ -12,9 +12,21 @@ export const productMeta: Record<number, { category: CategoryKey; accent: string
   6: { category: "restore", accent: "#2f9a57", tint: "#dff5e6" },
   7: { category: "kids", accent: "#3d9fe0", tint: "#dff0fc" },
   8: { category: "youth", accent: "#8a3fb4", tint: "#f0e1fa" },
-  9: { category: "restore", accent: "#c8281e", tint: "#fde3e0" },
+  9: { category: "youth", accent: "#c8281e", tint: "#fde3e0" },
   10: { category: "detox", accent: "#5fa042", tint: "#e4f5da" },
 };
+
+/** Products in each direction, in display order. A product may belong to several directions. */
+export const categoryProducts: Record<CategoryKey, number[]> = {
+  detox: [3, 10, 5, 6],
+  kids: [1, 3, 5, 7],
+  restore: [2, 6, 5, 7, 1],
+  youth: [8, 4, 9],
+};
+
+export function categoriesOf(id: number): CategoryKey[] {
+  return (Object.keys(categoryProducts) as CategoryKey[]).filter((k) => categoryProducts[k].includes(id));
+}
 
 export const categoryImages: Record<CategoryKey, string> = {
   detox: "/images/brand/cat-detox.jpg",
@@ -44,6 +56,9 @@ interface Content {
     chips: string[];
     floatA: { value: string; label: string };
     floatB: { value: string; label: string };
+    floatLabel: string;
+    floatC: { value: string; label: string };
+    visualCaption: string;
   };
   marquee: string[];
   why: {
@@ -54,7 +69,6 @@ interface Content {
     toxins: string[];
     answerTitle: string;
     answerText: string;
-    law: string;
   };
   categories: { badge: string; title: string; subtitle: string; items: Record<CategoryKey, { title: string; text: string }> };
   filters: { all: string; count: string };
@@ -103,17 +117,20 @@ export const content: Record<Locale, Content> = {
     nav: { home: "Bosh sahifa", why: "Nega biz", products: "Mahsulotlar", ginger: "Qora zanjabil", about: "Kompaniya", certs: "Sertifikatlar", contact: "Aloqa", order: "Buyurtma berish" },
     hero: {
       badge: "Malayziya sifati · O'zbekiston ishonchi",
-      titleA: "Tabiat kuchi —",
-      titleB: "sog'lom hayot uchun",
+      titleA: "Sifatli mahsulotlar va shaffof imkoniyatlar orqali",
+      titleB: "sog'lom hamda farovon hayotga hissa qo'shish",
       subtitle:
-        "Qora zanjabil asosidagi tabiiy mahsulotlar kolleksiyasi. Malayziyaning xalqaro JJ Asia zavodida, jahon talablariga mos ishlab chiqariladi.",
+        "Qora zanjabil asosidagi tabiiy mahsulotlar kolleksiyasi. Malayziyada, jahon talablariga mos ravishda ishlab chiqariladi.",
       cta: "Mahsulotlarni ko'rish",
       ctaSecondary: "Kompaniya haqida",
       chips: ["Halol", "GMP Quality", "HACCP"],
-      floatA: { value: "10", label: "tabiiy mahsulot" },
+      floatA: { value: "10 ta", label: "tabiiy mahsulot" },
       floatB: { value: "18+", label: "yillik tajriba" },
+      floatLabel: "Qora zanjabil ekstrakti",
+      floatC: { value: "Malayziyada ishlab chiqarilgan", label: "GMP sertifikatli" },
+      visualCaption: "O'zbekiston × Malayziya",
     },
-    marquee: ["Malayziya JJ Asia zavodi", "Halol sertifikat", "GMP Quality", "HACCP Certified", "Qora zanjabil ekstrakti", "10 xil mahsulot", "18 yillik tajriba", "Tabiat kuchi"],
+    marquee: ["Malayziyada ishlab chiqarilgan", "Halol sertifikat", "GMP Quality", "HACCP Certified", "Qora zanjabil ekstrakti", "10 xil mahsulot", "18 yillik tajriba", "Tabiat kuchi"],
     why: {
       badge: "Muammo",
       title: "Hayot farovon bo'lsa-da,",
@@ -123,7 +140,6 @@ export const content: Record<Locale, Content> = {
       answerTitle: "Yechim — tabiatning o'zida",
       answerText:
         "Power-G Bio Rich mahsulotlari organizmni tabiiy yo'l bilan tozalaydi, tiklaydi va kuch beradi. Asosiy tarkib — Tailand tog'larida o'sadigan eng shifobaxsh giyoh, qora zanjabil.",
-      law: "O'zbekiston Respublikasining «Aholi o'rtasida mikronutriyentlar yetishmasligining oldini olish to'g'risida»gi (2010, O'RQ-251) qonuniga muvofiq.",
     },
     categories: {
       badge: "4 xil yo'nalish",
@@ -164,7 +180,7 @@ export const content: Record<Locale, Content> = {
       ],
       missionLabel: "Kompaniya missiyasi",
       mission: "Sifatli mahsulotlar va shaffof imkoniyatlar orqali sog'lom hamda farovon hayotga hissa qo'shish.",
-      factoryTitle: "Malayziyaning xalqaro «JJ Asia» zavodi",
+      factoryTitle: "Malayziyadagi xalqaro zavod",
       factoryText: "«Power-G Bio Rich» kompaniyasi zavodning eksklyuziv hamkori. Mahsulotlar zamonaviy texnologiyalar va jahon talablariga mos jarayonda ishlab chiqariladi.",
       labTitle: "Jahon talablariga mos ishlab chiqarish",
       labText: "Zamonaviy laboratoriyalarda har bir partiya xavfsizlik va sifat nazoratidan o'tadi. Jarayon halol, GMP va HACCP talablariga to'liq mos.",
@@ -212,17 +228,20 @@ export const content: Record<Locale, Content> = {
     nav: { home: "Главная", why: "Почему мы", products: "Продукты", ginger: "Чёрный имбирь", about: "Компания", certs: "Сертификаты", contact: "Контакты", order: "Заказать" },
     hero: {
       badge: "Качество Малайзии · Доверие Узбекистана",
-      titleA: "Сила природы —",
-      titleB: "для здоровой жизни",
+      titleA: "Качественные продукты и прозрачные возможности —",
+      titleB: "наш вклад в здоровую и благополучную жизнь",
       subtitle:
-        "Коллекция натуральных продуктов на основе чёрного имбиря. Производится на международном заводе JJ Asia в Малайзии по мировым стандартам.",
+        "Коллекция натуральных продуктов на основе чёрного имбиря. Производится в Малайзии по мировым стандартам.",
       cta: "Смотреть продукты",
       ctaSecondary: "О компании",
       chips: ["Халяль", "GMP Quality", "HACCP"],
       floatA: { value: "10", label: "натуральных продуктов" },
       floatB: { value: "18+", label: "лет опыта" },
+      floatLabel: "Экстракт чёрного имбиря",
+      floatC: { value: "Произведено в Малайзии", label: "Сертификат GMP" },
+      visualCaption: "Узбекистан × Малайзия",
     },
-    marquee: ["Завод JJ Asia, Малайзия", "Сертификат Халяль", "GMP Quality", "HACCP Certified", "Экстракт чёрного имбиря", "10 видов продуктов", "18 лет опыта", "Сила природы"],
+    marquee: ["Произведено в Малайзии", "Сертификат Халяль", "GMP Quality", "HACCP Certified", "Экстракт чёрного имбиря", "10 видов продуктов", "18 лет опыта", "Сила природы"],
     why: {
       badge: "Проблема",
       title: "Жизнь становится благополучнее,",
@@ -232,7 +251,6 @@ export const content: Record<Locale, Content> = {
       answerTitle: "Решение — в самой природе",
       answerText:
         "Продукты Power-G Bio Rich естественным путём очищают, восстанавливают и дают силы организму. Основа состава — самое целебное растение планеты, чёрный имбирь, растущий в горах Таиланда.",
-      law: "В соответствии с Законом Республики Узбекистан «О профилактике недостаточности микронутриентов среди населения» (2010, ЗРУ-251).",
     },
     categories: {
       badge: "4 направления",
@@ -273,7 +291,7 @@ export const content: Record<Locale, Content> = {
       ],
       missionLabel: "Миссия компании",
       mission: "Вносить вклад в здоровую и благополучную жизнь через качественные продукты и прозрачные возможности.",
-      factoryTitle: "Международный завод «JJ Asia», Малайзия",
+      factoryTitle: "Международный завод в Малайзии",
       factoryText: "Компания «Power-G Bio Rich» — эксклюзивный партнёр завода. Продукция выпускается по современным технологиям и мировым стандартам.",
       labTitle: "Производство по мировым стандартам",
       labText: "В современных лабораториях каждая партия проходит контроль безопасности и качества. Процесс полностью соответствует требованиям халяль, GMP и HACCP.",
@@ -321,17 +339,20 @@ export const content: Record<Locale, Content> = {
     nav: { home: "Home", why: "Why us", products: "Products", ginger: "Black ginger", about: "Company", certs: "Certificates", contact: "Contact", order: "Order now" },
     hero: {
       badge: "Malaysian quality · Uzbek trust",
-      titleA: "The power of nature",
-      titleB: "for a healthy life",
+      titleA: "Quality products and transparent opportunities",
+      titleB: "for a healthy, prosperous life",
       subtitle:
-        "A collection of natural products built on black ginger. Made at Malaysia's international JJ Asia plant to world-class standards.",
+        "A collection of natural products built on black ginger. Made in Malaysia to world-class standards.",
       cta: "Explore products",
       ctaSecondary: "About the company",
       chips: ["Halal", "GMP Quality", "HACCP"],
       floatA: { value: "10", label: "natural products" },
       floatB: { value: "18+", label: "years of experience" },
+      floatLabel: "Black ginger extract",
+      floatC: { value: "Made in Malaysia", label: "GMP certified" },
+      visualCaption: "Uzbekistan × Malaysia",
     },
-    marquee: ["JJ Asia plant, Malaysia", "Halal certified", "GMP Quality", "HACCP Certified", "Black ginger extract", "10 products", "18 years of experience", "Power of nature"],
+    marquee: ["Made in Malaysia", "Halal certified", "GMP Quality", "HACCP Certified", "Black ginger extract", "10 products", "18 years of experience", "Power of nature"],
     why: {
       badge: "The problem",
       title: "Life is getting better,",
@@ -341,7 +362,6 @@ export const content: Record<Locale, Content> = {
       answerTitle: "The answer is in nature itself",
       answerText:
         "Power-G Bio Rich products cleanse, restore and energise the body naturally. The core ingredient is the most healing plant on Earth — black ginger from the mountains of Thailand.",
-      law: "In line with the Law of the Republic of Uzbekistan «On preventing micronutrient deficiency among the population» (2010, ORQ-251).",
     },
     categories: {
       badge: "4 directions",
@@ -382,7 +402,7 @@ export const content: Record<Locale, Content> = {
       ],
       missionLabel: "Our mission",
       mission: "To contribute to a healthy and prosperous life through quality products and transparent opportunities.",
-      factoryTitle: "Malaysia's international «JJ Asia» plant",
+      factoryTitle: "International plant in Malaysia",
       factoryText: "«Power-G Bio Rich» is the plant's exclusive partner. Products are made with modern technology under world-class processes.",
       labTitle: "Production to world standards",
       labText: "In modern laboratories every batch passes safety and quality control. The process fully meets halal, GMP and HACCP requirements.",

@@ -19,7 +19,7 @@ const unbounded = Unbounded({
 export const metadata: Metadata = {
   title: "Power-G Bio Rich — Tabiiy sog'lomlashtirish mahsulotlari",
   description:
-    "Power-G Bio Rich — Malayziyaning JJ Asia zavodi bilan hamkorlikda ishlab chiqarilgan halol, GMP va HACCP sertifikatli tabiiy mahsulotlar. Qora zanjabil asosidagi sog'lom hayot kolleksiyasi.",
+    "Power-G Bio Rich — Malayziyada ishlab chiqarilgan halol, GMP va HACCP sertifikatli tabiiy mahsulotlar. Qora zanjabil asosidagi sog'lom hayot kolleksiyasi.",
   keywords: ["Power-G Bio Rich", "qora zanjabil", "tabiiy mahsulotlar", "Malayziya", "sog'lom hayot", "halol"],
   icons: {
     icon: "/images/favicon.png",

@@ -4,7 +4,7 @@ import { useState, type PointerEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLang } from "@/context/LangContext";
-import { content, productMeta } from "@/data/content";
+import { categoriesOf, content, productMeta } from "@/data/content";
 import { products } from "@/data/products";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -38,12 +38,13 @@ export default function ProductDetail({ id }: { id: number }) {
   }
 
   const meta = productMeta[product.id];
+  const cats = categoriesOf(product.id);
   const idx = products.findIndex((p) => p.id === product.id);
   const prev = products[(idx - 1 + products.length) % products.length];
   const next = products[(idx + 1) % products.length];
   const related = [
-    ...products.filter((p) => p.id !== product.id && productMeta[p.id].category === meta.category),
-    ...products.filter((p) => p.id !== product.id && productMeta[p.id].category !== meta.category),
+    ...products.filter((p) => p.id !== product.id && categoriesOf(p.id).some((k) => cats.includes(k))),
+    ...products.filter((p) => p.id !== product.id && !categoriesOf(p.id).some((k) => cats.includes(k))),
   ].slice(0, 3);
   const benefits = product.benefits[locale];
   const icons = [IconShield, IconLeaf, IconSpark];
@@ -108,7 +109,7 @@ export default function ProductDetail({ id }: { id: number }) {
                 />
 
                 <span className="absolute left-4 top-4 rounded-full px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm" style={{ background: meta.accent }}>
-                  {content[locale].categoryNames[meta.category]}
+                  {cats.map((k) => content[locale].categoryNames[k]).join(" · ")}
                 </span>
 
                 {product.images.length > 1 && (

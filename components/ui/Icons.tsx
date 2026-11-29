@@ -64,3 +64,6 @@ export const IconChevron = (p: SVGProps<SVGSVGElement>) => (
 export const IconPlus = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base} {...p}><path d="M12 5v14M5 12h14" /></svg>
 );
+export const IconTelegram = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}><path d="M21 4.5 3.6 11.2c-.9.35-.88 1.63.03 1.95l4.37 1.5 1.7 5.3c.25.78 1.24 1 1.8.4l2.45-2.6 4.55 3.36c.66.49 1.6.12 1.77-.68L23 5.7c.2-.92-.7-1.6-1.55-1.2z" /><path d="m8 14.6 10-7.1-7.4 8.6" /></svg>
+);

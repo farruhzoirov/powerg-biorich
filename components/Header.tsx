@@ -77,10 +77,10 @@ export default function Header() {
             : "border-transparent bg-transparent"
         }`}
       >
-        <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-2 px-3 sm:h-[76px] sm:gap-4 sm:px-6">
+        <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-2 px-3 sm:h-[88px] sm:gap-4 sm:px-6">
           {/* Logo */}
           <Link href="/" aria-label="Power-G Bio Rich" className="flex shrink-0 items-center">
-            <Logo className="h-14 w-auto sm:h-16" priority />
+            <Logo className="h-16 w-auto sm:h-[4.75rem]" priority />
           </Link>
 
           {/* Desktop nav */}
@@ -129,7 +129,7 @@ export default function Header() {
 
             <Link
               href="/#contact"
-              className="btn-shine group hidden h-10 items-center gap-1.5 rounded-full bg-brand px-5 text-[15px] font-bold text-[#04210f] shadow-[0_8px_24px_-8px_var(--brand)] transition-all hover:-translate-y-0.5 hover:bg-brand-600 md:inline-flex"
+              className="btn-shine group hidden h-10 items-center gap-1.5 rounded-full bg-brand px-5 text-[15px] font-bold text-white dark:text-[#04210f] shadow-[0_8px_24px_-8px_var(--brand)] transition-all hover:-translate-y-0.5 hover:bg-brand-600 md:inline-flex"
             >
               {c.nav.order}
               <IconArrow className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -165,7 +165,7 @@ export default function Header() {
           }`}
         >
           <div className="mb-4 flex items-center justify-between">
-            <Logo className="h-11 w-auto" />
+            <Logo className="h-14 w-auto" />
             <button
               type="button"
               onClick={() => setOpen(false)}
@@ -211,7 +211,7 @@ export default function Header() {
             <Link
               href="/#contact"
               onClick={() => setOpen(false)}
-              className="rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-[#04210f]"
+              className="rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white dark:text-[#04210f]"
             >
               {c.nav.order}
             </Link>

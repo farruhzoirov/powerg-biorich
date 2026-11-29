@@ -29,11 +29,11 @@ export default function AboutSection() {
         {/* Founders */}
         <div className="mt-14 grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <Reveal variant="left" className="relative mx-auto w-full max-w-md">
-            <div className="absolute -inset-4 rounded-[3rem] bg-gradient-to-br from-brand/40 via-transparent to-[#2a6bff]/30 blur-2xl" />
-            <div className="relative aspect-[1134/1343] overflow-hidden rounded-t-[999px] rounded-b-[2rem] border-4 border-white shadow-pop dark:border-white/10">
-              <Image src="/images/brand/founders.jpg" alt={a.names.join(", ")} fill sizes="(max-width: 1024px) 90vw, 440px" className="object-cover transition-transform duration-[1200ms] hover:scale-105" />
+            <div className="absolute -inset-4 rounded-[2.6rem] bg-gradient-to-br from-brand/40 via-transparent to-[#2a6bff]/30 blur-2xl" />
+            <div className="relative aspect-[1134/1343] overflow-hidden rounded-[2rem] border-4 border-white shadow-pop dark:border-white/10">
+              <Image src="/images/brand/founders.jpg" alt={a.names.join(", ")} fill sizes="(max-width: 1024px) 90vw, 440px" className="object-cover object-top transition-transform duration-[1200ms] hover:scale-[1.03]" />
             </div>
-            <div className="animate-float absolute -right-3 bottom-8 rounded-2xl bg-navy px-5 py-3 text-white shadow-pop sm:-right-8">
+            <div className="animate-float absolute -right-3 top-8 rounded-2xl bg-navy px-5 py-3 text-white shadow-pop sm:-right-8">
               <p className="font-display text-3xl font-bold text-brand">18+</p>
               <p className="text-xs font-semibold text-white/80">{c.hero.floatB.label}</p>
             </div>
@@ -55,7 +55,7 @@ export default function AboutSection() {
               {a.achievements.map((t, i) => (
                 <Reveal as="li" key={t} delay={150 + i * 70} variant="up">
                   <div className="flex h-full items-start gap-3 rounded-2xl border border-line bg-surface p-4 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand/50">
-                    <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand text-[#04210f]">
+                    <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand text-white dark:text-[#04210f]">
                       <IconCheck className="h-3.5 w-3.5" />
                     </span>
                     <span className="text-sm font-semibold leading-snug text-heading">{t}</span>
