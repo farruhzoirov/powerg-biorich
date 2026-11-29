@@ -1,20 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { DEFAULT_LOCALE, LOCALE_COOKIE, isLocale, type Locale } from "@/lib/i18n";
 
-/** Saved choice first, then the browser's Accept-Language, then Uzbek. */
+/** The visitor's saved choice (set by the UZ/RU/EN switch); otherwise Uzbek. Browser language is ignored on purpose. */
 function pickLocale(request: NextRequest): Locale {
   const saved = request.cookies.get(LOCALE_COOKIE)?.value;
-  if (isLocale(saved)) return saved;
-  const header = request.headers.get("accept-language") ?? "";
-  const ranked = header
-    .split(",")
-    .map((part) => {
-      const [tag, q] = part.trim().split(";q=");
-      return { lang: tag.toLowerCase().split("-")[0], q: q ? Number(q) : 1 };
-    })
-    .sort((a, b) => b.q - a.q);
-  const hit = ranked.find((r) => isLocale(r.lang));
-  return hit ? (hit.lang as Locale) : DEFAULT_LOCALE;
+  return isLocale(saved) ? saved : DEFAULT_LOCALE;
 }
 
 /** Every page lives under /uz, /ru or /en; anything without a locale is redirected to one. */
