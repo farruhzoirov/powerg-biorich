@@ -6,10 +6,10 @@ from PIL import Image, ImageFilter, ImageDraw
 
 ROOT = sys.argv[1]
 SRC = {
-    "supermind-kids": "image-1.jpg", "cafe-7": "image-4.jpg", "lime-shot": "image-0.jpg",
-    "double-g": "image-4.jpg", "mango": "image-1.jpg", "teh-tarik": "image-3.jpg",
-    "echki-suti-kukuni": "image-3.jpg", "berry": "image-0.jpg", "mc-8": "image-2.jpg",
-    "keto-coffee": "image-3.jpg",
+    "supermind-kids": "image-1.webp", "cafe-7": "image-4.webp", "lime-shot": "image-0.webp",
+    "double-g": "image-4.webp", "mango": "image-1.webp", "teh-tarik": "image-3.webp",
+    "echki-suti-kukuni": "image-3.webp", "berry": "image-0.webp", "mc-8": "image-2.webp",
+    "keto-coffee": "image-3.webp",
 }
 CW, CH = 1600, 1200            # canvas
 MAX_W, MAX_H = 0.56 * CW, 0.66 * CH   # product must fit inside this box
@@ -91,7 +91,7 @@ def build(slug, fname):
     sh = sh.filter(ImageFilter.GaussianBlur(22))
     canvas.paste(Image.new("RGB", (CW, CH), (60, 70, 85)), (0, 0), sh)
     canvas.paste(prod, (px, py), prod)
-    out = f"{ROOT}/{slug}/cover.jpg"
+    out = f"{ROOT}/{slug}/cover.webp"
     canvas.save(out, quality=90)
     return out, (nw, nh)
 

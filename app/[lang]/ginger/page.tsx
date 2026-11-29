@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/ginger">):
     path: "/ginger",
     title: g.title,
     description: `${g.lead} ${g.historyText}`.slice(0, 300),
-    image: "/images/brand/ginger-1.jpg",
+    image: "/images/brand/ginger-1.webp",
   });
 }
 

@@ -31,7 +31,7 @@ export default function AboutSection() {
           <Reveal variant="left" className="relative mx-auto w-full max-w-md">
             <div className="absolute -inset-4 rounded-[2.6rem] bg-gradient-to-br from-brand/40 via-transparent to-[#2a6bff]/30 blur-2xl" />
             <div className="relative aspect-[1134/1343] overflow-hidden rounded-[2rem] border-4 border-white shadow-pop dark:border-white/10">
-              <Image src="/images/brand/founders.jpg" alt={a.names.join(", ")} fill sizes="(max-width: 1024px) 90vw, 440px" className="object-cover object-top transition-transform duration-[1200ms] hover:scale-[1.03]" />
+              <Image src="/images/brand/founders.webp" alt={a.names.join(", ")} fill sizes="(max-width: 1024px) 90vw, 440px" className="object-cover object-top transition-transform duration-[1200ms] hover:scale-[1.03]" />
             </div>
             <div className="animate-float absolute -right-3 top-8 rounded-2xl bg-navy px-5 py-3 text-white shadow-pop sm:-right-8">
               <p className="font-display text-3xl font-bold text-brand">18+</p>
@@ -77,7 +77,7 @@ export default function AboutSection() {
         <div className="mt-20 grid gap-5 lg:grid-cols-2">
           <Reveal variant="left">
             <figure className="group relative aspect-[4/3] overflow-hidden sm:aspect-[16/10] rounded-[2rem] border border-line shadow-card">
-              <Image src="/images/brand/factory.jpg" alt={a.factoryTitle} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
+              <Image src="/images/brand/factory.webp" alt={a.factoryTitle} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
               <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/95 via-navy-deep/55 to-navy-deep/10" />
               <figcaption className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
                 <h4 className="font-display text-xl font-bold sm:text-2xl">{a.factoryTitle}</h4>
@@ -87,7 +87,7 @@ export default function AboutSection() {
           </Reveal>
           <Reveal variant="right" delay={120}>
             <figure className="group relative aspect-[4/3] overflow-hidden sm:aspect-[16/10] rounded-[2rem] border border-line shadow-card">
-              <Image src="/images/brand/lab.jpg" alt={a.labTitle} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
+              <Image src="/images/brand/lab.webp" alt={a.labTitle} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
               <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/95 via-navy-deep/55 to-navy-deep/10" />
               <figcaption className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
                 <h4 className="font-display text-xl font-bold sm:text-2xl">{a.labTitle}</h4>

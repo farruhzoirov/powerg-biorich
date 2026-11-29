@@ -42,7 +42,7 @@ export function pageMetadata({
   path,
   title,
   description,
-  image = "/images/brand/hero-skyline.jpg",
+  image = "/images/brand/hero-skyline.webp",
   absoluteTitle = false,
 }: {
   locale: Locale;

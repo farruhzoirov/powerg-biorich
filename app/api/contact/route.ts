@@ -1,3 +1,5 @@
+import { parseContact, type ContactValue } from "@/lib/contact";
+
 /**
  * Contact form → Telegram bot.
  * Needs TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in the server env (.env.local); the token never reaches the browser.
@@ -12,16 +14,6 @@ function clean(v: unknown, max: number): string {
 
 function escapeHtml(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-}
-
-/** Uzbek numbers shown as +998 XX XXX XX XX; anything else is left as typed. */
-function formatPhone(raw: string): string {
-  let d = raw.replace(/\D/g, "");
-  if (d.length === 9) d = "998" + d;
-  if (d.length === 12 && d.startsWith("998")) {
-    return `+998 ${d.slice(3, 5)} ${d.slice(5, 8)} ${d.slice(8, 10)} ${d.slice(10)}`;
-  }
-  return raw;
 }
 
 /** dd.mm.yyyy, HH:MM in Tashkent time. */
@@ -44,14 +36,16 @@ function tashkentTime(date = new Date()): string {
 
 const RULE = "━━━━━━━━━━━━━━━";
 
-/** Telegram HTML message, Cyrillic Uzbek. Phone is in <code> so it copies with one tap. */
-function formatMessage({ name, phone, message }: { name: string; phone: string; message: string }): string {
+/** Telegram HTML message, Cyrillic Uzbek. Phone is in <code> so it copies with one tap; a username is a tappable link. */
+function formatMessage({ name, contact, message }: { name: string; contact: ContactValue; message: string }): string {
   const lines = [
     "🌿 <b>ЯНГИ МУРОЖААТ</b>",
     "<i>Power-G Bio Rich сайтидан</i>",
     RULE,
     `👤 <b>Исм:</b>  ${escapeHtml(name)}`,
-    `📞 <b>Телефон:</b>  <code>${escapeHtml(formatPhone(phone))}</code>`,
+    contact.kind === "phone"
+      ? `📞 <b>Телефон:</b>  <code>${escapeHtml(contact.display)}</code>`
+      : `✈️ <b>Telegram:</b>  <a href="https://t.me/${contact.username}">${escapeHtml(contact.display)}</a>`,
   ];
   if (message) {
     lines.push("", "💬 <b>Хабар:</b>", `<blockquote>${escapeHtml(message)}</blockquote>`);
@@ -74,7 +68,8 @@ export async function POST(request: Request) {
   const name = clean(body.name, LIMITS.name);
   const phone = clean(body.phone, LIMITS.phone);
   const message = clean(body.message, LIMITS.message);
-  if (!name || !/\d{7,}/.test(phone.replace(/\D/g, ""))) {
+  const contact = parseContact(phone);
+  if (!name || !contact) {
     return Response.json({ ok: false, error: "invalid" }, { status: 400 });
   }
 
@@ -88,7 +83,7 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "not_configured" }, { status: 500 });
   }
 
-  const text = formatMessage({ name, phone, message });
+  const text = formatMessage({ name, contact, message });
 
   const results = await Promise.all(
     chatIds.map(async (chatId) => {

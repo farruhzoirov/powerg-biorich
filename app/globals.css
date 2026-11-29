@@ -114,6 +114,18 @@
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
+/* Fallback for the Unbounded headings font. size-adjust 144% was measured so headings wrap into the
+   same number of lines as Unbounded (32 of 33 width/language cases, 320–1440px), which removes the
+   layout shift when the real font loads. Liberation Sans is Arial's metric twin on Linux. */
+@font-face {
+  font-family: "Unbounded Tuned Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Helvetica");
+  size-adjust: 144%;
+  ascent-override: 73.93%;
+  descent-override: 18.2%;
+  line-gap-override: 0%;
+}
+
 html {
   overflow-x: hidden;
   overflow-x: clip;

@@ -7,7 +7,7 @@ import { content } from "@/data/content";
 import Reveal from "@/components/ui/Reveal";
 import { IconArrow } from "@/components/ui/Icons";
 
-const CHIP_LOGOS = ["/images/brand/badge-halal.jpg", "/images/brand/badge-gmp.jpg", "/images/brand/badge-haccp.jpg"];
+const CHIP_LOGOS = ["/images/brand/badge-halal.webp", "/images/brand/badge-gmp.webp", "/images/brand/badge-haccp.webp"];
 
 export default function Hero() {
   const { locale, lp } = useLang();
@@ -77,7 +77,7 @@ export default function Hero() {
             className="group relative aspect-[1600/1132] overflow-hidden rounded-[2rem] border border-white/60 shadow-pop dark:border-white/10"
           >
             <Image
-              src="/images/brand/hero-skyline.jpg"
+              src="/images/brand/hero-skyline.webp"
               alt="Toshkent va Kuala-Lumpur"
               fill
               priority
@@ -86,7 +86,7 @@ export default function Hero() {
             />
             {/* logo inside the glass arch */}
             <div className="absolute left-1/2 top-[19%] grid aspect-square w-[25%] -translate-x-1/2 place-items-center rounded-full bg-white/55 p-[3%] shadow-[0_10px_40px_-10px_rgba(10,40,90,.35)] ring-1 ring-white/80 backdrop-blur-md">
-              <Image src="/images/logo-navy.png" alt="Power-G Bio Rich" width={272} height={230} className="h-auto w-[92%]" />
+              <Image src="/images/logo-navy.webp" alt="Power-G Bio Rich" width={272} height={230} className="h-auto w-[92%]" />
             </div>
             {/* caption pill */}
             <div className="absolute inset-x-0 bottom-[5%] flex justify-center px-4">

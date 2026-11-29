@@ -30,19 +30,19 @@ export function categoriesOf(id: number): CategoryKey[] {
 }
 
 export const categoryImages: Record<CategoryKey, string> = {
-  detox: "/images/brand/cat-detox.jpg",
-  kids: "/images/brand/cat-kids.jpg",
-  restore: "/images/brand/cat-restore.jpg",
-  youth: "/images/brand/cat-youth.jpg",
+  detox: "/images/brand/cat-detox.webp",
+  kids: "/images/brand/cat-kids.webp",
+  restore: "/images/brand/cat-restore.webp",
+  youth: "/images/brand/cat-youth.webp",
 };
 
 export const toxinImages = [
-  "/images/brand/toxin-fastfood.jpg",
-  "/images/brand/toxin-soda.jpg",
-  "/images/brand/toxin-ecology.jpg",
-  "/images/brand/toxin-stress.jpg",
-  "/images/brand/toxin-pills.jpg",
-  "/images/brand/toxin-habits.jpg",
+  "/images/brand/toxin-fastfood.webp",
+  "/images/brand/toxin-soda.webp",
+  "/images/brand/toxin-ecology.webp",
+  "/images/brand/toxin-stress.webp",
+  "/images/brand/toxin-pills.webp",
+  "/images/brand/toxin-habits.webp",
 ];
 
 interface Content {

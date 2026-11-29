@@ -13,11 +13,11 @@ export const products: Product[] = [
   {
     id: 1,
     images: [
-      "/images/products/supermind-kids/cover.jpg",
-      "/images/products/supermind-kids/image-2.jpg",
-      "/images/products/supermind-kids/image-3.jpg",
-      "/images/products/supermind-kids/image-4.jpg",
-      "/images/products/supermind-kids/image-5.jpg",
+      "/images/products/supermind-kids/cover.webp",
+      "/images/products/supermind-kids/image-2.webp",
+      "/images/products/supermind-kids/image-3.webp",
+      "/images/products/supermind-kids/image-4.webp",
+      "/images/products/supermind-kids/image-5.webp",
     ],
     name: {
       uz: "Power-G Smart Koko A+ SuperMind Kids",
@@ -87,13 +87,13 @@ export const products: Product[] = [
   {
     id: 2,
     images: [
-      "/images/products/cafe-7/cover.jpg",
-      "/images/products/cafe-7/image-1.jpg",
-      "/images/products/cafe-7/image-3.jpg",
-      "/images/products/cafe-7/image-2.jpg",
-      "/images/products/cafe-7/image-5.jpg",
-      "/images/products/cafe-7/image-6.jpg",
-      "/images/products/cafe-7/image-7.jpg",
+      "/images/products/cafe-7/cover.webp",
+      "/images/products/cafe-7/image-1.webp",
+      "/images/products/cafe-7/image-3.webp",
+      "/images/products/cafe-7/image-2.webp",
+      "/images/products/cafe-7/image-5.webp",
+      "/images/products/cafe-7/image-6.webp",
+      "/images/products/cafe-7/image-7.webp",
     ],
     name: {
       uz: "Power-G Cafe 7 / Kofe 7",
@@ -166,13 +166,13 @@ export const products: Product[] = [
   {
     id: 3,
     images: [
-      "/images/products/lime-shot/cover.jpg",
-      "/images/products/lime-shot/image-4.jpg",
-      "/images/products/lime-shot/image-1.jpg",
-      "/images/products/lime-shot/image-5.jpg",
-      "/images/products/lime-shot/image-6.jpg",
-      "/images/products/lime-shot/image-2.jpg",
-      "/images/products/lime-shot/image-3.jpg",
+      "/images/products/lime-shot/cover.webp",
+      "/images/products/lime-shot/image-4.webp",
+      "/images/products/lime-shot/image-1.webp",
+      "/images/products/lime-shot/image-5.webp",
+      "/images/products/lime-shot/image-6.webp",
+      "/images/products/lime-shot/image-2.webp",
+      "/images/products/lime-shot/image-3.webp",
     ],
     name: {
       uz: "Power-G Lime Shot Saussuria",
@@ -278,12 +278,12 @@ export const products: Product[] = [
   {
     id: 4,
     images: [
-      "/images/products/double-g/cover.jpg",
-      "/images/products/double-g/image-1.jpg",
-      "/images/products/double-g/image-5.jpg",
-      "/images/products/double-g/image-6.jpg",
-      "/images/products/double-g/image-2.jpg",
-      "/images/products/double-g/image-3.jpg",
+      "/images/products/double-g/cover.webp",
+      "/images/products/double-g/image-1.webp",
+      "/images/products/double-g/image-5.webp",
+      "/images/products/double-g/image-6.webp",
+      "/images/products/double-g/image-2.webp",
+      "/images/products/double-g/image-3.webp",
     ],
     name: {
       uz: "Power-G Double G Capsule",
@@ -374,12 +374,12 @@ export const products: Product[] = [
   {
     id: 5,
     images: [
-      "/images/products/mango/cover.jpg",
-      "/images/products/mango/image-2.jpg",
-      "/images/products/mango/image-3.jpg",
-      "/images/products/mango/image-4.jpg",
-      "/images/products/mango/image-5.jpg",
-      "/images/products/mango/image-6.jpg",
+      "/images/products/mango/cover.webp",
+      "/images/products/mango/image-2.webp",
+      "/images/products/mango/image-3.webp",
+      "/images/products/mango/image-4.webp",
+      "/images/products/mango/image-5.webp",
+      "/images/products/mango/image-6.webp",
     ],
     name: {
       uz: "Power-G Active Mango",
@@ -428,12 +428,12 @@ export const products: Product[] = [
   {
     id: 6,
     images: [
-      "/images/products/teh-tarik/cover.jpg",
-      "/images/products/teh-tarik/image-1.jpg",
-      "/images/products/teh-tarik/image-2.jpg",
-      "/images/products/teh-tarik/image-4.jpg",
-      "/images/products/teh-tarik/image-5.jpg",
-      "/images/products/teh-tarik/image-6.jpg",
+      "/images/products/teh-tarik/cover.webp",
+      "/images/products/teh-tarik/image-1.webp",
+      "/images/products/teh-tarik/image-2.webp",
+      "/images/products/teh-tarik/image-4.webp",
+      "/images/products/teh-tarik/image-5.webp",
+      "/images/products/teh-tarik/image-6.webp",
     ],
     name: {
       uz: "Power-G Teh Tarik",
@@ -488,12 +488,12 @@ export const products: Product[] = [
   {
     id: 7,
     images: [
-      "/images/products/echki-suti-kukuni/cover.jpg",
-      "/images/products/echki-suti-kukuni/image-1.jpg",
-      "/images/products/echki-suti-kukuni/image-2.jpg",
-      "/images/products/echki-suti-kukuni/image-4.jpg",
-      "/images/products/echki-suti-kukuni/image-5.jpg",
-      "/images/products/echki-suti-kukuni/image-6.jpg",
+      "/images/products/echki-suti-kukuni/cover.webp",
+      "/images/products/echki-suti-kukuni/image-1.webp",
+      "/images/products/echki-suti-kukuni/image-2.webp",
+      "/images/products/echki-suti-kukuni/image-4.webp",
+      "/images/products/echki-suti-kukuni/image-5.webp",
+      "/images/products/echki-suti-kukuni/image-6.webp",
     ],
     name: {
       uz: "Power-G Hi Cal Cereal Echki Suti Kukuni",
@@ -545,12 +545,12 @@ export const products: Product[] = [
   {
     id: 8,
     images: [
-      "/images/products/berry/cover.jpg",
-      "/images/products/berry/image-2.jpg",
-      "/images/products/berry/image-1.jpg",
-      "/images/products/berry/image-3.jpg",
-      "/images/products/berry/image-4.jpg",
-      "/images/products/berry/image-5.jpg",
+      "/images/products/berry/cover.webp",
+      "/images/products/berry/image-2.webp",
+      "/images/products/berry/image-1.webp",
+      "/images/products/berry/image-3.webp",
+      "/images/products/berry/image-4.webp",
+      "/images/products/berry/image-5.webp",
     ],
     name: {
       uz: "Power-G Berry Collagen Plus",
@@ -602,12 +602,12 @@ export const products: Product[] = [
   {
     id: 9,
     images: [
-      "/images/products/mc-8/cover.jpg",
-      "/images/products/mc-8/image-1.jpg",
-      "/images/products/mc-8/image-3.jpg",
-      "/images/products/mc-8/image-4.jpg",
-      "/images/products/mc-8/image-5.jpg",
-      "/images/products/mc-8/image-6.jpg",
+      "/images/products/mc-8/cover.webp",
+      "/images/products/mc-8/image-1.webp",
+      "/images/products/mc-8/image-3.webp",
+      "/images/products/mc-8/image-4.webp",
+      "/images/products/mc-8/image-5.webp",
+      "/images/products/mc-8/image-6.webp",
     ],
     name: {
       uz: "Power-G MC-8 Whey Protein Chocolate",
@@ -659,11 +659,11 @@ export const products: Product[] = [
   {
     id: 10,
     images: [
-      "/images/products/keto-coffee/cover.jpg",
-      "/images/products/keto-coffee/image-1.jpg",
-      "/images/products/keto-coffee/image-2.jpg",
-      "/images/products/keto-coffee/image-4.jpg",
-      "/images/products/keto-coffee/image-5.jpg",
+      "/images/products/keto-coffee/cover.webp",
+      "/images/products/keto-coffee/image-1.webp",
+      "/images/products/keto-coffee/image-2.webp",
+      "/images/products/keto-coffee/image-4.webp",
+      "/images/products/keto-coffee/image-5.webp",
     ],
     name: {
       uz: "Power-G Keto Coff",

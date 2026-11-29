@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useLang } from "@/context/LangContext";
 import Reveal from "@/components/ui/Reveal";
 import { IconCheck, IconClock, IconPhone, IconPin, IconTelegram } from "@/components/ui/Icons";
+import { guessContactKind, parseContact } from "@/lib/contact";
 
 const PHONE = "+998909446912";
 const TELEGRAM = "aybekbekjanov";
@@ -24,10 +25,19 @@ export default function ContactSection() {
   const [form, setForm] = useState({ name: "", phone: "", message: "", website: "" });
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [contactTouched, setContactTouched] = useState(false);
+  const contact = parseContact(form.phone);
+  const contactKind = contact?.kind ?? guessContactKind(form.phone);
+  const contactError = contactTouched && !contact;
 
   // Sends the request to /api/contact, which forwards it to the Telegram bot.
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (!contact) {
+      setContactTouched(true);
+      document.getElementById("c-phone")?.focus();
+      return;
+    }
     setLoading(true);
     setStatus("idle");
     try {
@@ -39,6 +49,7 @@ export default function ContactSection() {
       if (!res.ok) throw new Error(String(res.status));
       setStatus("success");
       setForm({ name: "", phone: "", message: "", website: "" });
+      setContactTouched(false);
       setTimeout(() => setStatus("idle"), 6000);
     } catch {
       setStatus("error");
@@ -101,9 +112,35 @@ export default function ContactSection() {
                 <label htmlFor="c-name" className={lbl}>{t.contact.labelName}</label>
               </div>
               <div className="relative">
-                <input id="c-phone" required type="tel" placeholder=" " value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className={field} />
+                <input
+                  id="c-phone"
+                  required
+                  type="text"
+                  inputMode={contactKind === "telegram" ? "text" : "tel"}
+                  autoComplete="tel"
+                  autoCapitalize="off"
+                  spellCheck={false}
+                  placeholder=" "
+                  value={form.phone}
+                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                  onBlur={() => form.phone && setContactTouched(true)}
+                  aria-invalid={contactError}
+                  aria-describedby="c-phone-hint"
+                  className={`${field} pr-12 ${contactError ? "!border-red-500 !ring-red-500/15" : ""}`}
+                />
                 <label htmlFor="c-phone" className={lbl}>{t.contact.labelPhone}</label>
+                {contactKind && (
+                  <span
+                    className={`pointer-events-none absolute right-4 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full ${contact ? "bg-brand/15 text-brand-600 dark:text-brand" : "bg-surface text-muted"}`}
+                    title={contactKind === "telegram" ? t.contact.contactIsTelegram : t.contact.contactIsPhone}
+                  >
+                    {contactKind === "telegram" ? <IconTelegram className="h-4 w-4" /> : <IconPhone className="h-4 w-4" />}
+                  </span>
+                )}
               </div>
+              <p id="c-phone-hint" className={`-mt-2 px-1 text-xs font-medium ${contactError ? "text-red-600 dark:text-red-400" : "text-muted"}`}>
+                {contactError ? t.contact.contactInvalid : contact ? `${contactKind === "telegram" ? t.contact.contactIsTelegram : t.contact.contactIsPhone}: ${contact.display}` : t.contact.contactHint}
+              </p>
               <div className="relative flex flex-1 flex-col">
                 <textarea id="c-msg" rows={4} placeholder=" " value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className={`${field} min-h-[8rem] flex-1 resize-none`} />
                 <label htmlFor="c-msg" className={lbl}>{t.contact.labelMessage}</label>

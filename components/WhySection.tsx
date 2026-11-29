@@ -16,7 +16,7 @@ export default function WhySection() {
         {/* Answer */}
         <Reveal className="relative overflow-hidden rounded-[2rem] bg-navy p-8 text-white shadow-pop sm:p-12">
           <Image
-            src="/images/brand/hands.jpg"
+            src="/images/brand/hands.webp"
             alt=""
             fill
             sizes="100vw"

@@ -13,10 +13,16 @@ const manrope = Manrope({
   display: "swap",
 });
 
+// Headings font. Unbounded is far wider than Arial, so the auto-generated fallback wraps headings into
+// fewer lines and everything below jumps when the real font arrives (CLS). We use our own fallback face
+// ("Unbounded Tuned Fallback" in globals.css) whose size-adjust was measured to wrap like Unbounded.
+// "block" keeps that fallback invisible for the short wait, so the heading never visibly changes font.
 const unbounded = Unbounded({
   subsets: ["latin", "cyrillic"],
   variable: "--font-unbounded",
-  display: "swap",
+  display: "block",
+  adjustFontFallback: false,
+  fallback: ["Unbounded Tuned Fallback", "system-ui", "sans-serif"],
 });
 
 export const dynamicParams = false;

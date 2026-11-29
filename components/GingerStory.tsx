@@ -15,9 +15,9 @@ export default function GingerStory() {
   const c = content[locale].ginger;
   const g = gingerPage[locale];
   const story = [
-    { title: g.historyTitle, text: g.historyText, img: "/images/brand/ginger-2.jpg" },
-    { title: g.habitatTitle, text: g.habitatText, img: "/images/brand/plantation.jpg" },
-    { title: g.qualityTitle, text: g.qualityText, img: "/images/brand/ginger-powder.jpg" },
+    { title: g.historyTitle, text: g.historyText, img: "/images/brand/ginger-2.webp" },
+    { title: g.habitatTitle, text: g.habitatText, img: "/images/brand/plantation.webp" },
+    { title: g.qualityTitle, text: g.qualityText, img: "/images/brand/ginger-powder.webp" },
   ];
   const bg = useParallax<HTMLDivElement>(0.18);
   const fg = useParallax<HTMLDivElement>(-0.06);
@@ -26,7 +26,7 @@ export default function GingerStory() {
     <section id="ginger" className="relative isolate overflow-hidden bg-navy-deep py-20 text-white sm:py-28">
       {/* Parallax plantation */}
       <div ref={bg} className="absolute inset-x-0 -top-24 -bottom-24 -z-10" style={{ transform: "translateY(calc(var(--py, 0) * 1px))" }}>
-        <Image src="/images/brand/plantation.jpg" alt="" fill sizes="100vw" className="object-cover opacity-35" />
+        <Image src="/images/brand/plantation.webp" alt="" fill sizes="100vw" className="object-cover opacity-35" />
       </div>
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-navy-deep via-navy-deep/70 to-navy-deep" />
       <div className="animate-blob absolute -left-20 top-1/3 -z-10 h-96 w-96 bg-[#7b3fe4]/30 blur-3xl" />
@@ -36,10 +36,10 @@ export default function GingerStory() {
           <Reveal variant="left" className="relative mb-10 lg:mb-0">
             <div className="absolute -inset-3 rounded-[2.4rem] bg-gradient-to-br from-brand/60 to-[#7b3fe4]/50 opacity-70 blur-xl" />
             <div className="relative aspect-[4/3.1] overflow-hidden rounded-[2rem] border border-white/20 shadow-pop">
-              <Image src="/images/brand/ginger-1.jpg" alt="Qora zanjabil" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover transition-transform duration-[1200ms] hover:scale-105" />
+              <Image src="/images/brand/ginger-1.webp" alt="Qora zanjabil" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover transition-transform duration-[1200ms] hover:scale-105" />
             </div>
             <div className="animate-float absolute -bottom-6 -right-2 w-[46%] overflow-hidden rounded-2xl border-4 border-navy-deep shadow-pop sm:-right-6">
-              <Image src="/images/brand/ginger-powder.jpg" alt="" width={600} height={346} className="h-auto w-full" />
+              <Image src="/images/brand/ginger-powder.webp" alt="" width={600} height={346} className="h-auto w-full" />
             </div>
           </Reveal>
         </div>

@@ -22,7 +22,7 @@ export default function GingerDetail() {
       <main className="bg-bg">
         {/* Banner */}
         <section className="relative isolate overflow-hidden bg-navy-deep pt-[88px] text-white">
-          <Image src="/images/brand/plantation.jpg" alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-40" />
+          <Image src="/images/brand/plantation.webp" alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-40" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-deep via-navy-deep/80 to-navy-deep/30" />
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 sm:py-20 lg:grid-cols-2">
             <div>
@@ -46,7 +46,7 @@ export default function GingerDetail() {
             </div>
             <Reveal eager variant="zoom" delay={200}>
               <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-white/20 shadow-pop">
-                <Image src="/images/brand/ginger-1.jpg" alt={g.title} fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+                <Image src="/images/brand/ginger-1.webp" alt={g.title} fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
               </div>
             </Reveal>
           </div>
@@ -57,7 +57,7 @@ export default function GingerDetail() {
           <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
             <Reveal variant="left">
               <div className="relative aspect-[16/10] overflow-hidden rounded-[2rem] border border-line shadow-card">
-                <Image src="/images/brand/ginger-2.jpg" alt="" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+                <Image src="/images/brand/ginger-2.webp" alt="" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
               </div>
             </Reveal>
             <Reveal variant="right">
@@ -73,7 +73,7 @@ export default function GingerDetail() {
             </Reveal>
             <Reveal variant="right" className="order-1 lg:order-2">
               <div className="relative aspect-[16/10] overflow-hidden rounded-[2rem] border border-line shadow-card">
-                <Image src="/images/brand/plantation.jpg" alt="" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+                <Image src="/images/brand/plantation.webp" alt="" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
               </div>
             </Reveal>
           </div>
@@ -81,7 +81,7 @@ export default function GingerDetail() {
           <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
             <Reveal variant="left">
               <div className="relative aspect-[16/10] overflow-hidden rounded-[2rem] border border-line shadow-card">
-                <Image src="/images/brand/ginger-powder.jpg" alt="" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+                <Image src="/images/brand/ginger-powder.webp" alt="" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
               </div>
             </Reveal>
             <Reveal variant="right">

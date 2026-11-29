@@ -25,13 +25,13 @@ export default function Footer() {
       <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6">
         <div className="grid gap-10 md:grid-cols-[1.3fr_1fr_1.2fr]">
           <div>
-            <Image src="/images/logo-tight.png" alt="Power-G Bio Rich" width={272} height={230} className="mb-4 h-24 w-auto" />
+            <Image src="/images/logo-tight.webp" alt="Power-G Bio Rich" width={272} height={230} className="mb-4 h-24 w-auto" />
             <p className="max-w-xs text-sm leading-relaxed">{t.footer.tagline}</p>
             <div className="mt-5 flex flex-wrap gap-2">
               {content[locale].hero.chips.map((c, i) => (
                 <span key={c} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 py-1 pl-1 pr-3.5 text-xs font-bold text-white/90">
                   <span className="relative block h-8 w-8 overflow-hidden rounded-full bg-white">
-                    <Image src={["/images/brand/badge-halal.jpg", "/images/brand/badge-gmp.jpg", "/images/brand/badge-haccp.jpg"][i]} alt="" fill sizes="32px" className="object-contain p-0.5" />
+                    <Image src={["/images/brand/badge-halal.webp", "/images/brand/badge-gmp.webp", "/images/brand/badge-haccp.webp"][i]} alt="" fill sizes="32px" className="object-contain p-0.5" />
                   </span>
                   {c}
                 </span>

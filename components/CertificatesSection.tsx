@@ -6,7 +6,7 @@ import { content } from "@/data/content";
 import { useTilt } from "@/hooks/useTilt";
 import Reveal from "@/components/ui/Reveal";
 
-const BADGES = ["/images/brand/badge-halal.jpg", "/images/brand/badge-gmp.jpg", "/images/brand/badge-haccp.jpg"];
+const BADGES = ["/images/brand/badge-halal.webp", "/images/brand/badge-gmp.webp", "/images/brand/badge-haccp.webp"];
 
 function Badge({ src, name, text }: { src: string; name: string; text: string }) {
   const tilt = useTilt(10);
