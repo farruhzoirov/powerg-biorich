@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import ProductCover from "@/components/ui/ProductCover";
 import Link from "next/link";
 import { useLang } from "@/context/LangContext";
 import { categoryProducts, content, productMeta, type CategoryKey } from "@/data/content";
@@ -14,14 +14,14 @@ type Filter = "all" | CategoryKey;
 const FILTERS: Filter[] = ["all", "detox", "kids", "restore", "youth"];
 
 export function ProductCard({ product, index = 0, category }: { product: Product; index?: number; category?: CategoryKey }) {
-  const { locale, t } = useLang();
+  const { locale, t, lp } = useLang();
   const tilt = useTilt(6);
   const meta = productMeta[product.id];
   const names = content[locale].categoryNames;
 
   return (
     <Link
-      href={`/products/${product.id}`}
+      href={lp(`/products/${product.id}`)}
       {...tilt}
       className="tilt group relative flex h-full flex-col overflow-hidden rounded-[1.7rem] border border-line bg-surface shadow-card hover:shadow-pop"
       style={{ animation: "fade-up 0.7s cubic-bezier(.22,1,.36,1) both", animationDelay: `${index * 70}ms` }}
@@ -38,17 +38,15 @@ export function ProductCard({ product, index = 0, category }: { product: Product
         >
           {String(index + 1).padStart(2, "0")}
         </span>
-        <Image
+        <ProductCover
           src={product.images[0]}
           alt={product.name[locale]}
-          fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="scale-[1.28] object-cover mix-blend-multiply transition-transform duration-700 ease-out group-hover:scale-[1.42] group-hover:-rotate-2"
-          style={{ objectPosition: "50% 52%" }}
+          className="transition-transform duration-700 ease-out group-hover:scale-[1.08]"
         />
         <span
           className="absolute left-4 top-4 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm"
-          style={{ background: meta.accent }}
+          style={{ background: meta.badge }}
         >
           {names[category ?? meta.category]}
         </span>
@@ -73,7 +71,7 @@ export function ProductCard({ product, index = 0, category }: { product: Product
 }
 
 export default function ProductsSection() {
-  const { t, locale } = useLang();
+  const { t, locale, lp } = useLang();
   const c = content[locale];
   const [filter, setFilter] = useState<Filter>("all");
 

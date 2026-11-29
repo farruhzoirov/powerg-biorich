@@ -2,18 +2,19 @@ import type { Locale } from "./translations";
 
 export type CategoryKey = "detox" | "kids" | "restore" | "youth";
 
-/** Per-product presentation metadata (category + brand accent taken from the packaging). */
-export const productMeta: Record<number, { category: CategoryKey; accent: string; tint: string }> = {
-  1: { category: "kids", accent: "#8a5a3c", tint: "#f6e9df" },
-  2: { category: "restore", accent: "#c8955a", tint: "#fbefdf" },
-  3: { category: "detox", accent: "#8fc21f", tint: "#eef8d3" },
-  4: { category: "youth", accent: "#2f66c2", tint: "#e0ecfc" },
-  5: { category: "detox", accent: "#f0a90f", tint: "#fff1c9" },
-  6: { category: "restore", accent: "#2f9a57", tint: "#dff5e6" },
-  7: { category: "kids", accent: "#3d9fe0", tint: "#dff0fc" },
-  8: { category: "youth", accent: "#8a3fb4", tint: "#f0e1fa" },
-  9: { category: "youth", accent: "#c8281e", tint: "#fde3e0" },
-  10: { category: "detox", accent: "#5fa042", tint: "#e4f5da" },
+/** Per-product presentation metadata (category + brand accent taken from the packaging).
+ * `badge` is the accent darkened until white text on it reaches WCAG AA (4.5:1). */
+export const productMeta: Record<number, { category: CategoryKey; accent: string; tint: string; badge: string }> = {
+  1: { category: "kids", accent: "#8a5a3c", tint: "#f6e9df", badge: "#8a5a3c" },
+  2: { category: "restore", accent: "#c8955a", tint: "#fbefdf", badge: "#936e42" },
+  3: { category: "detox", accent: "#8fc21f", tint: "#eef8d3", badge: "#5e8014" },
+  4: { category: "youth", accent: "#2f66c2", tint: "#e0ecfc", badge: "#2f66c2" },
+  5: { category: "detox", accent: "#f0a90f", tint: "#fff1c9", badge: "#996c09" },
+  6: { category: "restore", accent: "#2f9a57", tint: "#dff5e6", badge: "#29874c" },
+  7: { category: "kids", accent: "#3d9fe0", tint: "#dff0fc", badge: "#2f7cae" },
+  8: { category: "youth", accent: "#8a3fb4", tint: "#f0e1fa", badge: "#8a3fb4" },
+  9: { category: "youth", accent: "#c8281e", tint: "#fde3e0", badge: "#c8281e" },
+  10: { category: "detox", accent: "#5fa042", tint: "#e4f5da", badge: "#4d8336" },
 };
 
 /** Products in each direction, in display order. A product may belong to several directions. */

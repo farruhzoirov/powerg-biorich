@@ -7,13 +7,12 @@ import { usePathname } from "next/navigation";
 import { useLang } from "@/context/LangContext";
 import { useTheme } from "@/context/ThemeContext";
 import { content } from "@/data/content";
-import type { Locale } from "@/data/translations";
+import { LOCALES } from "@/lib/i18n";
 import { IconArrow, IconClose, IconMenu, IconMoon, IconSun } from "@/components/ui/Icons";
 
-const LOCALES: Locale[] = ["uz", "ru", "en"];
 
 export default function Header() {
-  const { locale, setLocale } = useLang();
+  const { locale, setLocale, lp } = useLang();
   const { theme, toggleTheme } = useTheme();
   const pathname = usePathname();
   const c = content[locale];
@@ -45,7 +44,7 @@ export default function Header() {
 
   // Scroll-spy (home page only)
   useEffect(() => {
-    if (pathname !== "/") return;
+    if (pathname !== `/${locale}`) return;
     const ids = ["home", "why", "categories", "products", "ginger", "about", "certs", "contact"];
     const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(
@@ -66,27 +65,27 @@ export default function Header() {
     };
   }, [open]);
 
-  const href = (id: string) => (id === "home" ? "/" : `/#${id}`);
+  const href = (id: string) => lp(id === "home" ? "/" : `/#${id}`);
 
   return (
     <>
       <header
         className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-500 ${
-          scrolled || pathname !== "/"
+          scrolled || pathname !== `/${locale}`
             ? "border-line bg-[var(--glass)] shadow-card backdrop-blur-xl"
             : "border-transparent bg-transparent"
         }`}
       >
         <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-2 px-3 sm:h-[88px] sm:gap-4 sm:px-6">
           {/* Logo */}
-          <Link href="/" aria-label="Power-G Bio Rich" className="flex shrink-0 items-center">
+          <Link href={lp("/")} aria-label="Power-G Bio Rich" className="flex shrink-0 items-center">
             <Logo className="h-16 w-auto sm:h-[4.75rem]" priority />
           </Link>
 
           {/* Desktop nav */}
           <nav className="hidden items-center gap-1 lg:flex">
             {links.map((l) => {
-              const isActive = pathname === "/" ? active === l.id : l.id === "products" && pathname.startsWith("/products");
+              const isActive = pathname === `/${locale}` ? active === l.id : l.id === "products" && pathname.startsWith(`/${locale}/products`);
               return (
                 <Link
                   key={l.id}
@@ -128,7 +127,7 @@ export default function Header() {
             </button>
 
             <Link
-              href="/#contact"
+              href={lp("/#contact")}
               className="btn-shine group hidden h-10 items-center gap-1.5 rounded-full bg-brand px-5 text-[15px] font-bold text-white dark:text-[#04210f] shadow-[0_8px_24px_-8px_var(--brand)] transition-all hover:-translate-y-0.5 hover:bg-brand-600 md:inline-flex"
             >
               {c.nav.order}
@@ -209,7 +208,7 @@ export default function Header() {
               ))}
             </div>
             <Link
-              href="/#contact"
+              href={lp("/#contact")}
               onClick={() => setOpen(false)}
               className="rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white dark:text-[#04210f]"
             >

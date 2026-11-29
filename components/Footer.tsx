@@ -7,20 +7,20 @@ import { content } from "@/data/content";
 import { products } from "@/data/products";
 
 export default function Footer() {
-  const { t, locale } = useLang();
+  const { t, locale, lp } = useLang();
   const n = content[locale].nav;
 
   const navLinks = [
-    { label: n.home, href: "/" },
-    { label: n.products, href: "/#products" },
-    { label: n.ginger, href: "/ginger" },
-    { label: n.about, href: "/#about" },
-    { label: n.certs, href: "/#certs" },
-    { label: n.contact, href: "/#contact" },
+    { label: n.home, href: lp("/") },
+    { label: n.products, href: lp("/#products") },
+    { label: n.ginger, href: lp("/ginger") },
+    { label: n.about, href: lp("/#about") },
+    { label: n.certs, href: lp("/#certs") },
+    { label: n.contact, href: lp("/#contact") },
   ];
 
   return (
-    <footer className="relative overflow-hidden bg-navy-deep text-white/70">
+    <footer className="relative overflow-hidden bg-navy-deep text-white/80">
       <div className="animate-blob absolute -right-24 -top-24 h-72 w-72 bg-brand/15 blur-3xl" />
       <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6">
         <div className="grid gap-10 md:grid-cols-[1.3fr_1fr_1.2fr]">
@@ -40,7 +40,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="mb-4 font-display text-sm font-bold uppercase tracking-wider text-white">{t.footer.quickLinks}</h4>
+            <h3 className="mb-4 font-display text-sm font-bold uppercase tracking-wider text-white">{t.footer.quickLinks}</h3>
             <ul className="grid gap-2.5">
               {navLinks.map((l) => (
                 <li key={l.href}>
@@ -51,16 +51,16 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="mb-4 font-display text-sm font-bold uppercase tracking-wider text-white">{t.nav.products}</h4>
+            <h3 className="mb-4 font-display text-sm font-bold uppercase tracking-wider text-white">{t.nav.products}</h3>
             <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-1">
               {products.slice(0, 6).map((p) => (
                 <li key={p.id}>
-                  <Link href={`/products/${p.id}`} className="line-clamp-1 text-sm transition-all duration-200 hover:translate-x-1 hover:text-brand">{p.name[locale]}</Link>
+                  <Link href={lp(`/products/${p.id}`)} className="line-clamp-1 text-sm transition-all duration-200 hover:translate-x-1 hover:text-brand">{p.name[locale]}</Link>
                 </li>
               ))}
               {products.length > 6 && (
                 <li>
-                  <Link href="/#products" className="inline-flex items-center gap-1.5 text-sm font-bold text-brand transition-all duration-200 hover:translate-x-1">
+                  <Link href={lp("/#products")} className="inline-flex items-center gap-1.5 text-sm font-bold text-brand transition-all duration-200 hover:translate-x-1">
                     {{ uz: `Yana ${products.length - 6} ta mahsulot`, ru: `Ещё ${products.length - 6} продукта`, en: `${products.length - 6} more products` }[locale]}
                     <span aria-hidden>…</span>
                   </Link>
@@ -70,7 +70,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/45 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/70 sm:flex-row">
           <span>{t.footer.rights}</span>
           <span className="font-bold tracking-wider text-brand">HALOLLIK · SIFAT · NATIJA</span>
         </div>

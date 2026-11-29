@@ -11,7 +11,7 @@ import Reveal from "@/components/ui/Reveal";
 import { IconSpark } from "@/components/ui/Icons";
 
 export default function GingerStory() {
-  const { locale } = useLang();
+  const { locale, lp } = useLang();
   const c = content[locale].ginger;
   const g = gingerPage[locale];
   const story = [
@@ -71,7 +71,7 @@ export default function GingerStory() {
 
           <Reveal delay={700} className="mt-8 flex flex-wrap items-center gap-4">
             <Link
-              href="/ginger"
+              href={lp("/ginger")}
               className="btn-shine group inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-7 py-4 text-base font-bold text-white dark:text-[#04210f] shadow-[0_14px_34px_-10px_var(--brand)] transition-all hover:-translate-y-1 hover:bg-brand-600 sm:w-auto"
             >
               {g.learnMore}

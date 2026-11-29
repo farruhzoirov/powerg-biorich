@@ -2,6 +2,7 @@
 
 import { useState, type PointerEvent } from "react";
 import Image from "next/image";
+import ProductCover from "@/components/ui/ProductCover";
 import Link from "next/link";
 import { useLang } from "@/context/LangContext";
 import { categoriesOf, content, productMeta } from "@/data/content";
@@ -13,7 +14,7 @@ import { ProductCard } from "@/components/ProductsSection";
 import { IconArrow, IconCheck, IconLeaf, IconShield, IconSpark } from "@/components/ui/Icons";
 
 export default function ProductDetail({ id }: { id: number }) {
-  const { t, locale } = useLang();
+  const { t, locale, lp } = useLang();
   const d = content[locale].detail;
   const product = products.find((p) => p.id === id);
   const [activeIdx, setActiveIdx] = useState(0);
@@ -27,7 +28,7 @@ export default function ProductDetail({ id }: { id: number }) {
           <div className="text-center">
             <IconLeaf className="mx-auto mb-4 h-12 w-12 text-brand" />
             <p className="mb-4 text-muted">{d.notFound}</p>
-            <Link href="/#products" className="font-bold text-brand-600 hover:underline">
+            <Link href={lp("/#products")} className="font-bold text-brand-600 hover:underline">
               ← {t.products.backToProducts}
             </Link>
           </div>
@@ -67,16 +68,16 @@ export default function ProductDetail({ id }: { id: number }) {
         />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-          <Reveal variant="down" className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <Reveal eager variant="down" className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-3">
             <Link
-              href="/#products"
+              href={lp("/#products")}
               className="group inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2.5 text-sm font-bold text-heading shadow-card transition-all hover:-translate-y-0.5 hover:border-brand/50"
             >
               <IconArrow className="h-4 w-4 rotate-180 transition-transform group-hover:-translate-x-1" />
               {t.products.backToProducts}
             </Link>
             <nav className="hidden items-center gap-2 text-sm font-semibold text-muted sm:flex">
-              <Link href="/" className="transition-colors hover:text-heading">{content[locale].nav.home}</Link>
+              <Link href={lp("/")} className="transition-colors hover:text-heading">{content[locale].nav.home}</Link>
               <span>/</span>
               <span className="line-clamp-1 text-heading">{product.name[locale]}</span>
             </nav>
@@ -84,7 +85,7 @@ export default function ProductDetail({ id }: { id: number }) {
 
           <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
             {/* Gallery */}
-            <Reveal variant="left" className="lg:sticky lg:top-28 lg:self-start">
+            <Reveal eager variant="left" className="lg:sticky lg:top-28 lg:self-start">
               <div
                 className="relative aspect-[5/4] cursor-zoom-in overflow-hidden rounded-[2rem] border border-line shadow-pop"
                 style={{ background: meta.tint }}
@@ -108,7 +109,7 @@ export default function ProductDetail({ id }: { id: number }) {
                   }}
                 />
 
-                <span className="absolute left-4 top-4 rounded-full px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm" style={{ background: meta.accent }}>
+                <span className="absolute left-4 top-4 rounded-full px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm" style={{ background: meta.badge }}>
                   {cats.map((k) => content[locale].categoryNames[k]).join(" · ")}
                 </span>
 
@@ -140,7 +141,7 @@ export default function ProductDetail({ id }: { id: number }) {
                       }`}
                       style={{ background: meta.tint, borderColor: i === activeIdx ? meta.accent : undefined }}
                     >
-                      <Image src={src} alt="" fill sizes="80px" className="scale-125 object-cover mix-blend-multiply" />
+                      {i === 0 ? <ProductCover src={src} sizes="80px" /> : <Image src={src} alt="" fill sizes="80px" className="scale-125 object-cover mix-blend-multiply" />}
                     </button>
                   ))}
                 </div>
@@ -149,14 +150,14 @@ export default function ProductDetail({ id }: { id: number }) {
 
             {/* Info */}
             <div className="flex flex-col">
-              <Reveal>
+              <Reveal eager>
                 <h1 className="font-display text-[clamp(1.7rem,3.6vw,2.7rem)] font-bold leading-[1.15] text-heading">{product.name[locale]}</h1>
               </Reveal>
-              <Reveal delay={100}>
+              <Reveal eager delay={100}>
                 <p className="mt-4 text-lg leading-relaxed text-muted">{product.shortDesc[locale]}</p>
               </Reveal>
 
-              <Reveal delay={180} className="mt-6 flex flex-wrap gap-2">
+              <Reveal eager delay={180} className="mt-6 flex flex-wrap gap-2">
                 {d.trust.map((x) => (
                   <span key={x} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-bold text-heading shadow-sm">
                     <IconCheck className="h-3.5 w-3.5 text-brand" />
@@ -189,7 +190,7 @@ export default function ProductDetail({ id }: { id: number }) {
 
               <Reveal delay={320} className="mt-6 flex flex-wrap gap-3">
                 <Link
-                  href="/#contact"
+                  href={lp("/#contact")}
                   className="btn-shine group inline-flex w-full items-center justify-center gap-2 rounded-full px-8 py-4 text-base font-bold text-white shadow-pop transition-all hover:-translate-y-1 sm:w-auto"
                   style={{ background: meta.accent }}
                 >
@@ -246,9 +247,9 @@ export default function ProductDetail({ id }: { id: number }) {
           <div className="mt-12 sm:mt-16 grid gap-4 sm:grid-cols-2">
             {[{ p: prev, label: d.prev, dir: "left" as const }, { p: next, label: d.next, dir: "right" as const }].map(({ p, label, dir }) => (
               <Reveal key={p.id} variant={dir}>
-                <Link href={`/products/${p.id}`} className={`group flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 shadow-card transition-all hover:-translate-y-1 hover:border-brand/50 ${dir === "right" ? "flex-row-reverse text-right" : ""}`}>
+                <Link href={lp(`/products/${p.id}`)} className={`group flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 shadow-card transition-all hover:-translate-y-1 hover:border-brand/50 ${dir === "right" ? "flex-row-reverse text-right" : ""}`}>
                   <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl" style={{ background: productMeta[p.id].tint }}>
-                    <Image src={p.images[0]} alt="" fill sizes="64px" className="scale-150 object-cover mix-blend-multiply" />
+                    <ProductCover src={p.images[0]} sizes="64px" />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-xs font-bold uppercase tracking-wider text-muted">{label}</span>

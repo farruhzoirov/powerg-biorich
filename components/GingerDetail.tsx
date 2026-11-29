@@ -12,7 +12,7 @@ import { ProductCard } from "@/components/ProductsSection";
 import { IconSpark } from "@/components/ui/Icons";
 
 export default function GingerDetail() {
-  const { locale } = useLang();
+  const { locale, lp } = useLang();
   const g = gingerPage[locale];
   const list = products.filter((p) => p.ingredients.uz.toLowerCase().includes("zanjabil"));
 
@@ -26,25 +26,25 @@ export default function GingerDetail() {
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-deep via-navy-deep/80 to-navy-deep/30" />
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 sm:py-20 lg:grid-cols-2">
             <div>
-              <Reveal variant="down">
-                <Link href="/" className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm font-bold backdrop-blur transition-colors hover:bg-white/20">
+              <Reveal eager variant="down">
+                <Link href={lp("/")} className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm font-bold backdrop-blur transition-colors hover:bg-white/20">
                   ← {g.back}
                 </Link>
               </Reveal>
-              <Reveal delay={80}>
+              <Reveal eager delay={80}>
                 <span className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-white dark:text-[#04210f]">
                   <IconSpark className="h-4 w-4" />
                   {g.badge}
                 </span>
               </Reveal>
-              <Reveal delay={160} variant="blur">
+              <Reveal eager delay={160} variant="blur">
                 <h1 className="mt-5 font-display text-[clamp(2.2rem,5vw,3.8rem)] font-bold leading-[1.08]">{g.title}</h1>
               </Reveal>
-              <Reveal delay={260}>
+              <Reveal eager delay={260}>
                 <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">{g.lead}</p>
               </Reveal>
             </div>
-            <Reveal variant="zoom" delay={200}>
+            <Reveal eager variant="zoom" delay={200}>
               <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-white/20 shadow-pop">
                 <Image src="/images/brand/ginger-1.jpg" alt={g.title} fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
               </div>

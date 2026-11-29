@@ -10,7 +10,7 @@ import { IconArrow } from "@/components/ui/Icons";
 const KEYS: CategoryKey[] = ["detox", "kids", "restore", "youth"];
 
 export default function CategoriesSection() {
-  const { locale } = useLang();
+  const { locale, lp } = useLang();
   const c = content[locale].categories;
 
   return (
@@ -36,7 +36,7 @@ export default function CategoriesSection() {
           {KEYS.map((k, i) => (
             <Reveal key={k} delay={i * 90} variant={i % 2 ? "right" : "left"}>
               <Link
-                href={`/categories/${k}`}
+                href={lp(`/categories/${k}`)}
                 className="group relative block aspect-[16/8] overflow-hidden rounded-[1.8rem] border border-line shadow-card"
               >
                 <Image

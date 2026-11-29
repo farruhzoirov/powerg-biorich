@@ -9,10 +9,15 @@ import AboutSection from "@/components/AboutSection";
 import CertificatesSection from "@/components/CertificatesSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import { isLocale } from "@/lib/i18n";
+import { jsonLdScript, organizationJsonLd } from "@/lib/seo";
 
-export default function Home() {
+export default async function Home({ params }: PageProps<"/[lang]">) {
+  const { lang } = await params;
+  const locale = isLocale(lang) ? lang : "uz";
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(organizationJsonLd(locale))} />
       <Header />
       <main>
         <Hero />

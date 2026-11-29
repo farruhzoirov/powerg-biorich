@@ -10,7 +10,7 @@ import { IconArrow } from "@/components/ui/Icons";
 const CHIP_LOGOS = ["/images/brand/badge-halal.jpg", "/images/brand/badge-gmp.jpg", "/images/brand/badge-haccp.jpg"];
 
 export default function Hero() {
-  const { locale } = useLang();
+  const { locale, lp } = useLang();
   const c = content[locale].hero;
 
   return (
@@ -32,33 +32,33 @@ export default function Hero() {
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
         {/* Copy */}
         <div className="relative z-10">
-          <Reveal variant="blur" delay={120}>
+          <Reveal eager variant="blur" delay={120}>
             <h1 className="max-w-[36rem] text-balance font-display text-[clamp(1.6rem,2.3vw,2rem)] font-bold leading-[1.2] tracking-tight text-heading">
               {c.titleA} <span className="text-gradient">{c.titleB}</span>
             </h1>
           </Reveal>
 
-          <Reveal delay={260}>
+          <Reveal eager delay={260}>
             <p className="mt-5 max-w-[36rem] text-balance text-base leading-relaxed text-[#2f4163] dark:text-muted sm:text-lg">{c.subtitle}</p>
           </Reveal>
 
-          <Reveal delay={380} className="mt-8 grid gap-3 sm:flex sm:flex-wrap sm:items-center">
+          <Reveal eager delay={380} className="mt-8 grid gap-3 sm:flex sm:flex-wrap sm:items-center">
             <Link
-              href="/#products"
+              href={lp("/#products")}
               className="btn-shine group inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-7 py-4 text-sm font-bold text-white dark:text-[#04210f] shadow-[0_14px_34px_-10px_var(--brand)] transition-all hover:-translate-y-1 hover:bg-brand-600 sm:w-auto sm:text-base"
             >
               {c.cta}
               <IconArrow className="h-5 w-5 transition-transform group-hover:translate-x-1" />
             </Link>
             <Link
-              href="/#about"
+              href={lp("/#about")}
               className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-line bg-surface px-7 py-4 text-sm font-bold text-heading transition-all hover:-translate-y-1 hover:border-brand/50 hover:shadow-card sm:w-auto sm:text-base"
             >
               {c.ctaSecondary}
             </Link>
           </Reveal>
 
-          <Reveal delay={500} className="mt-7 grid grid-cols-3 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:gap-3">
+          <Reveal eager delay={500} className="mt-7 grid grid-cols-3 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:gap-3">
             {c.chips.map((chip, i) => (
               <span key={chip} className="flex flex-col items-center gap-1.5 rounded-2xl border border-line bg-surface px-2 py-3 text-center text-xs font-bold text-heading shadow-card sm:flex-row sm:gap-2.5 sm:rounded-full sm:py-1.5 sm:pl-1.5 sm:pr-4 sm:text-left sm:text-sm">
                 <span className="relative block h-11 w-11 shrink-0 overflow-hidden rounded-full bg-white ring-1 ring-black/5 sm:h-9 sm:w-9">
@@ -71,7 +71,7 @@ export default function Hero() {
         </div>
 
         {/* Visual: Uzbekistan × Malaysia (cover of the company presentation) */}
-        <Reveal variant="zoom" delay={200} className="relative mx-auto w-full max-w-[680px]">
+        <Reveal eager variant="zoom" delay={200} className="relative mx-auto w-full max-w-[680px]">
           <div className="absolute -inset-4 rounded-[2.8rem] bg-gradient-to-br from-brand/35 via-transparent to-[#2a6bff]/30 blur-2xl" />
           <div
             className="group relative aspect-[1600/1132] overflow-hidden rounded-[2rem] border border-white/60 shadow-pop dark:border-white/10"
@@ -81,7 +81,7 @@ export default function Hero() {
               alt="Toshkent va Kuala-Lumpur"
               fill
               priority
-              sizes="(max-width: 1024px) 100vw, 600px"
+              sizes="(max-width: 1024px) calc(100vw - 32px), 680px"
               className="object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-[1.04]"
             />
             {/* logo inside the glass arch */}

@@ -12,6 +12,8 @@ interface RevealProps {
   as?: ElementType;
   style?: CSSProperties;
   once?: boolean;
+  /** Above-the-fold content: render visible straight from the server so it can paint (and count as LCP) before JS loads. */
+  eager?: boolean;
 }
 
 export default function Reveal({
@@ -22,12 +24,13 @@ export default function Reveal({
   as: Tag = "div",
   style,
   once = true,
+  eager = false,
 }: RevealProps) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || eager) return;
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -41,13 +44,13 @@ export default function Reveal({
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [once]);
+  }, [once, eager]);
 
   return (
     <Tag
       ref={ref}
       data-v={variant}
-      className={`rv ${className}`}
+      className={eager ? className : `rv ${className}`}
       style={{ "--d": `${delay}ms`, ...style } as CSSProperties}
     >
       {children}
